@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="table_container">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>email</th>
+          <th>Logged in</th>
+          <th>Logged out</th>
+          <th>status</th>
+          <th>Action</th>
+        </tr>
+
+        <% users.forEach(user => { %>
+        <tr>
+          <td><%= user.username%></td>
+          <td><%= user.email%></td>
+          <td><%= user.loggedIn%></td>
+          <td><%= user.loggedOut%></td>
+          <td><%= user.status %></td>
+          <td>
+            <% if(user.status === "active") { %>
+            <a href="/users/<%= user._id %>/disable"> <button class="disable">Disable</button>  </a>
+            <% }else { %>
+            <a href="/users/<%= user._id %>/enable"><button class="enable"> Enable </button></a>
+            <%} %>
+          </td>
+        </tr>
+        <% }) %>
+      </table>
+    </div>
+  </body>
+</html>
